@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeo & Angelimae | Classmates to Soulmates</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --academic-blue: #1e3a5f;
+            --rose-pink: #f48fb1;
+            --soft-pink: #fce4ec;
+            --text-dark: #2c3e50;}
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            line-height: 1.6;
+            overflow-x: hidden;}
+
+        /* --- Floating Icons --- */
+        .floating-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;}
+        .icon {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            opacity: 0.4;
+            animation: float 8s linear infinite;
+            color: var(--rose-pink);}
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }}
+
+        section { 
+            padding: 80px 20px; 
+            max-width: 1100px; 
+            margin: auto; 
+            position: relative;
+            z-index: 2;
+            text-align: center;}
+
+        h1, h2 { 
+            font-family: 'Dancing Script', cursive; 
+            color: var(--academic-blue); }
+
+        h1 { font-size: 4rem; margin-bottom: 10px; }
+        h2 { font-size: 3rem; margin-bottom: 40px; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(252,228,236,0.4) 100%);}
+        .profile-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;}
+        .profile-img {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            object-fit: cover;}
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;}
+
+        /* --- Milestones --- */
+        .milestone-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(30, 58, 95, 0.08);
+            border: 1px solid var(--soft-pink);
+            border-bottom: 5px solid var(--rose-pink);
+            transition: all 0.3s ease;}
+        .milestone-card:hover { 
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(244, 143, 177, 0.2);}
+        .milestone-card h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--academic-blue);
+            font-size: 2rem;
+            margin-bottom: 15px;}
+
+        /* --- Notebook Flip Gallery --- */
+        .notebook-container {
+            perspective: 1000px;
+            height: 450px;
+            cursor: pointer;}
+        .notebook {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;}
+        .notebook-container:hover .notebook {
+            transform: rotateY(180deg);}
+        .notebook-front, .notebook-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            padding: 15px;}
+        .notebook-back {
+            transform: rotateY(180deg);
+            background: #fffafa;
+            overflow-y: auto;}
+        .mini-photo-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;}
+        .mini-photo {
+            width: 100%;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--soft-pink);}
+        .cover-img {
+            width: 100%;
+            height: 75%;
+            object-fit: cover;
+            border-radius: 10px;}
+
+        /* --- Enhanced Relationship Tips --- */
+        .tip-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(244, 143, 177, 0.2);
+            border-top: 4px solid var(--academic-blue);
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            /* Animation Initial State */
+            opacity: 0;
+            transform: translateY(30px);}
+
+        /* Show class for scroll animation */
+        .tip-card.reveal {
+            opacity: 1;
+            transform: translateY(0);}
+
+        .tip-card::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.2rem;
+            opacity: 0.3;}
+
+        .tip-card:hover {
+            transform: scale(1.05);
+            border-top-color: var(--rose-pink);
+            box-shadow: 0 15px 45px rgba(244, 143, 177, 0.25);
+            background: linear-gradient(to bottom right, #ffffff, #fff9fa);}
+
+        .tip-card strong {
+            display: block;
+            color: var(--academic-blue);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;}
+
+        /* Decorative icon circle */
+        .tip-icon-decor {
+            width: 40px;
+            height: 40px;
+            background: var(--soft-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: var(--rose-pink);
+            font-size: 1.2rem;}
+
+        /* --- Little Secrets --- */
+        .secret-box {
+            text-align: left;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--soft-pink);
+            border-left: 5px solid var(--academic-blue);
+            cursor: pointer;
+            transition: 0.3s;
+            overflow: hidden;}
+        .secret-question {
+            padding: 20px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--academic-blue);}
+        .secret-question::after {
+            content: '❤';
+            font-size: 0.8rem;
+            color: var(--academic-blue);
+            transition: 0.3s;}
+        .secret-answer {
+            max-height: 0;
+            padding: 0 20px;
+            opacity: 0;
+            transition: all 0.5s ease-in-out;
+            background: #ffffff;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #555;
+            letter-spacing: 0.5px;}
+        .secret-box.active .secret-answer {
+            max-height: 200px;
+            padding: 10px 20px 25px 20px;
+            opacity: 1;}
+        .secret-box.active .secret-question {
+            color: var(--rose-pink);}
+        .secret-box.active .secret-question::after {
+            color: var(--rose-pink);}
+
+        /* --- CONTACT SECTION (Clean White Style) --- */
+        #contact {
+            padding: 100px 20px;
+            background: transparent; }
+        .contact-card {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #f48fb1; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);}
+        .contact-card h2 {
+            font-family: 'Dancing Script', cursive; 
+            color: #000000 !important;
+            font-size: 3rem;
+            margin-bottom: 5px;}
+        .contact-card p {
+            margin-bottom: 25px;
+            color: #666;}
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 2px solid #ff4d6d;
+            background: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            outline: none;}
+        .btn {
+            width: 100%; 
+            background: #ff4d6d; 
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }.btn:hover {
+            background: #e63958;}
+            
+            /* Smaller, Animated Admin Pop-up */
+.welcome-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(30, 58, 95, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.4s ease;
+}
+
+.welcome-card {
+    background: white;
+    padding: 25px; /* Reduced padding */
+    border-radius: 20px;
+    text-align: center;
+    max-width: 320px; /* Smaller width */
+    width: 85%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    border: 2px solid var(--rose-pink);
+    
+    /* Animation logic */
+    transform: scale(0);
+    animation: animatePop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: 0.3s;
+}
+
+@keyframes animatePop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.admin-pic {
+    width: 90px; /* Smaller picture */
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--soft-pink);
+    margin-bottom: 10px;
+}
+
+.welcome-card h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem; /* Smaller font */
+    color: var(--academic-blue);
+    margin: 5px 0;
+}
+
+.welcome-card p {
+    font-size: 0.9rem; /* Smaller text */
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.close-welcome {
+    background: var(--rose-pink);
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.welcome-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+      
+        
+    </style>
+</head>
+<body>
+<div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-card">
+        <img src="https://uploads.onecompiler.io/449rrkh4t/449uhheqj/7.jfif" alt="Admin" class="admin-pic">
+        <p style="margin-bottom: 5px; color: var(--rose-pink); font-weight: bold;">Web Admin</p>
+        <h3>Hi, this is Angel & Jeo!</h3>
+        <p>Welcome to our site! We're so happy to share our journey with you!</p>
+        <button class="close-welcome" onclick="closeWelcome()">Enter Website</button>
+    </div>
+</div>
+    <div class="floating-container" id="bg-icons"></div>
+
+    <section class="hero">
+        <div class="profile-container">
+            <img src="https://via.placeholder.com/180" alt="Jeo" class="profile-img">
+            <img src="https://via.placeholder.com/180" alt="Angelimae" class="profile-img">
+        </div>
+        <h1>Jeo & Angelimae</h1>
+        <p style="font-size: 1.2rem; max-width: 600px;">
+            "Who would have known that from classmates, we'd turn into soulmates?"
+        </p>
+    </section>
+
+    <section id="milestones">
+        <h2>Beautiful Milestones</h2>
+        <div class="grid">
+            <div class="milestone-card">
+                <h3>Sept 10, 2023</h3>
+                <p><strong>The First Hello.</strong> What started as an unexpected moment in our final year of college soon became the beginning of our story.</p>
+            </div>
+            <div class="milestone-card">
+                <h3>Nov 08, 2023</h3>
+                <p><strong>The Wait.</strong> Jeo asked Angelimae to be his girl. She asked for time to observe—and he patiently waited.</p>
+            </div>
+            <div class="milestone-card">
+                <h3>Feb 08, 2024</h3>
+                <p><strong>The Official "Yes".</strong> From classmates to lovers. The day our forever officially started.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Travels & Memories</h2>
+        <div class="grid">
+            <div class="notebook-container">
+                <div class="notebook">
+                    <div class="notebook-front">
+                        <img src="https://via.placeholder.com/300x400/1e3a5f/ffffff?text=Our+Adventures" class="cover-img">
+                        <h3>Our Adventures</h3>
+                        <p>(Hover to open)</p>
+                    </div>
+                    <div class="notebook-back">
+                        <div class="mini-photo-stack">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                        </div>
+                        <p style="font-size: 0.8rem; margin-top:10px;">Six chapters of discovery and laughter.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notebook-container">
+                <div class="notebook">
+                    <div class="notebook-front">
+                        <img src="https://via.placeholder.com/300x400/f48fb1/ffffff?text=Our+Date+Nights" class="cover-img">
+                        <h3>Our Dates</h3>
+                        <p>(Hover to open)</p>
+                    </div>
+                    <div class="notebook-back">
+                        <div class="mini-photo-stack">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                        </div>
+                        <p style="font-size: 0.8rem; margin-top:10px;">Six beautiful moments where time stood still.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notebook-container">
+                <div class="notebook">
+                    <div class="notebook-front">
+                        <img src="https://via.placeholder.com/300x400/1e3a5f/ffffff?text=Classmate+Days" class="cover-img">
+                        <h3>Classmate Days</h3>
+                        <p>(Hover to open)</p>
+                    </div>
+                    <div class="notebook-back">
+                        <div class="mini-photo-stack">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                            <img src="https://via.placeholder.com/150" class="mini-photo"><img src="https://via.placeholder.com/150" class="mini-photo">
+                        </div>
+                        <p style="font-size: 0.8rem; margin-top:10px;">Six snapshots from where it all began.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="tips">
+        <h2>Relationship Tips</h2>
+        <div class="grid">
+            <div class="tip-card">
+                <div class="tip-icon-decor">🙏</div>
+                <p><strong>Center on God</strong> A cord of three strands is not easily broken. With God as our foundation, we have the strength to weather any storm.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon-decor">⏳</div>
+                <p><strong>Trust the Process</strong> Like our 'observation period,' good things take time. Be patient with each other’s growth and timing.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon-decor">🤝</div>
+                <p><strong>Stay Firm</strong> Challenges will come, but face them together—never against each other. Unity is your greatest weapon.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon-decor">🎨</div>
+                <p><strong>Be Each Other's Playmate</strong> Never outgrow the fun. Whether it's a random dance in the kitchen or a playful tease, keeping that "inner child" alive keeps the relationship fresh and vibrant.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon-decor">🕒</div>
+                <p><strong>The 5-Minute Rule</strong> Give each other 5 minutes of undivided attention every day. </p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon-decor">💖</div>
+                <p><strong>Choose Forgiveness</strong> Forgiveness is a decision. Be quick to apologize and even quicker to forgive.</p>
+            </div>
+        </div>
+
+    <section id="faq">
+        <h2>Little Secrets</h2>
+        <div class="secret-box" onclick="this.classList.toggle('active')">
+            <div class="secret-question">Was it love at first sight?</div>
+            <div class="secret-answer">It was an unexpected moment that slowly fell into place as we realized we were soulmates.</div>
+        </div>
+        <div class="secret-box" onclick="this.classList.toggle('active')">
+            <div class="secret-question">How do we stay madly in love?</div>
+            <div class="secret-answer">By cherishing every small memory and always remembering how we started as classmates.</div>
+        </div>
+        <div class="secret-box" onclick="this.classList.toggle('active')">
+            <div class="secret-question">Our secret 'peace' code?</div>
+            <div class="secret-answer">When things get stressful, we hold hands to mean 'I am here for you.'</div>
+        </div>
+        <div class="secret-box" onclick="this.classList.toggle('active')">
+            <div class="secret-question">The funniest college memory?</div>
+            <div class="secret-answer">Trying to study together but talking about our dreams for 4 hours instead.</div>
+        </div>
+        <div class="secret-box" onclick="this.classList.toggle('active')">
+            <div class="secret-question">What is our biggest strength?</div>
+            <div class="secret-answer">Our ability to laugh even during the 'tests' of life.</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-card">
+            <h2>Contact Us</h2>
+            <p>From Your Heart to Ours. We'll reply soonest!</p>
+            <form>
+              <form action="https://formspree.io/f/mkoopqjw" method="POST">
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Your Email">
+                <textarea rows="5" placeholder="Your message to Jeo & Angelimae..."></textarea>
+                <button type="button" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        const icons = ['❤️', '🎓', '✨', '📖', '💍', '🌸', '🙏'];
+        const container = document.getElementById('bg-icons');
+
+        function createIcon() {
+            const span = document.createElement('span');
+            span.className = 'icon';
+            span.innerText = icons[Math.floor(Math.random() * icons.length)];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            span.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            container.appendChild(span);
+            setTimeout(() => { span.remove(); }, 8000);
+        }
+        setInterval(createIcon, 600);
+        
+        // Scroll Reveal Animation for Tip Cards
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Add a slight delay for each card to create a "staggered" look
+                    setTimeout(() => {
+                        entry.target.classList.add('reveal');
+                    }, index * 100); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.tip-card').forEach(card => {
+            observer.observe(card);
+        });
+        function closeWelcome() {
+    const overlay = document.getElementById('welcomeOverlay');
+    overlay.classList.add('welcome-hidden');
+    setTimeout(() => {
+        overlay.style.display = 'none';
+    }, 500);
+}
+    </script>
+</body>
+</html>
